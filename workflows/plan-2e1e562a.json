@@ -1,0 +1,25 @@
+{
+  "plan_id": "2e1e562a",
+  "objective": "Build config and run tests",
+  "mode": "SINGLE",
+  "order": [
+    "task-001",
+    "task-002"
+  ],
+  "tasks": {
+    "task-001": {
+      "objective": "Build config",
+      "agent": "orca",
+      "dependencies": [],
+      "status": "PENDING"
+    },
+    "task-002": {
+      "objective": "run tests",
+      "agent": "orca",
+      "dependencies": [
+        "task-001"
+      ],
+      "status": "PENDING"
+    }
+  }
+}

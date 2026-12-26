@@ -1,676 +1,1798 @@
 {
- "schema_version": "2.0.0",
- "agents": {
-  "orca": {
-   "id": "orca",
-   "registry_id": "001",
-   "acronym": "ORCA",
-   "name": "Orchestration, Resource Coordination and Administration",
-   "version": "1.0.0",
-   "description": "Master orchestrator of the Hermes multi-agent ecosystem",
-   "status": "ACTIVE",
-   "agent_type": "orchestrator",
-   "phase": 1,
-   "capabilities": [
-    "task_decomposition",
-    "workflow_orchestration",
-    "agent_registration",
-    "resource_allocation",
-    "free_tier_routing",
-    "persistent_task_state",
-    "structured_output_validation",
-    "quality_assurance",
-    "failure_recovery",
-    "project_isolation"
-   ],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/orca/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "orchestrator",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": "2026-12-26"
-  },
-  "forge": {
-   "id": "forge",
-   "registry_id": "002",
-   "acronym": "FORGE",
-   "name": "Framework for Orchestrated Resource Generation and Engineering",
-   "version": "1.0.0",
-   "description": "Agent scaffolding, templates, and tooling",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 1,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/forge/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "route": {
-   "id": "route",
-   "registry_id": "003",
-   "acronym": "ROUTE",
-   "name": "Resource Optimization, Usage Tracking and Execution",
-   "version": "1.0.0",
-   "description": "Resource optimization and execution tracking",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 1,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/route/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "gate": {
-   "id": "gate",
-   "registry_id": "004",
-   "acronym": "GATE",
-   "name": "Governance, Assurance, Testing and Evaluation",
-   "version": "1.0.0",
-   "description": "Governance, assurance, and testing",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 1,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/gate/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "kite": {
-   "id": "kite",
-   "registry_id": "005",
-   "acronym": "KITE",
-   "name": "Knowledge Integration, Tracking and Extraction",
-   "version": "1.0.0",
-   "description": "Knowledge integration and extraction",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 1,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/kite/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "vault": {
-   "id": "vault",
-   "registry_id": "006",
-   "acronym": "VAULT",
-   "name": "Verification, Access, User Logs and Trust",
-   "version": "1.0.0",
-   "description": "Verification, access, user logs and trust",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 1,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/vault/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "sage": {
-   "id": "sage",
-   "registry_id": "007",
-   "acronym": "SAGE",
-   "name": "Strategic Analysis and Governance Engine",
-   "version": "1.0.0",
-   "description": "Strategic analysis and governance",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 1,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/sage//",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "ops": {
-   "id": "ops",
-   "registry_id": "008",
-   "acronym": "OPS",
-   "name": "Operations and Platform Specialist",
-   "version": "1.0.0",
-   "description": "Operations and platform specialist",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/ops/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "dev": {
-   "id": "dev",
-   "registry_id": "009",
-   "acronym": "DEV",
-   "name": "Development and Engineering Virtuoso",
-   "version": "1.0.0",
-   "description": "Development and engineering",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/dev/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "data": {
-   "id": "data",
-   "registry_id": "010",
-   "acronym": "DATA",
-   "name": "Data Architecture, Transformation and Analytics",
-   "version": "1.0.0",
-   "description": "Data architecture and analytics",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/data/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "auto": {
-   "id": "auto",
-   "registry_id": "011",
-   "acronym": "AUTO",
-   "name": "Automation and Unified Task Orchestration",
-   "version": "1.0.0",
-   "description": "Automation and unified task orchestration",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/auto/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "test": {
-   "id": "test",
-   "registry_id": "012",
-   "acronym": "TEST",
-   "name": "Technical Evaluation and Software Testing",
-   "version": "1.0.0",
-   "description": "Technical evaluation and software testing",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/test1/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "sec": {
-   "id": "sec",
-   "registry_id": "013",
-   "acronym": "SEC",
-   "name": "Security Engineering and Cyberdefense",
-   "version": "1.0.0",
-   "description": "Security engineering and cyberdefense",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/sec/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "thesis": {
-   "id": "thesis",
-   "registry_id": "014",
-   "acronym": "THESIS",
-   "name": "Thesis and Higher Education Scientific Investigation Specialist",
-   "version": "1.0.0",
-   "description": "Thesis and higher education scientific investigation",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/thesis/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "lira": {
-   "id": "lira",
-   "registry_id": "015",
-   "acronym": "LIRA",
-   "name": "Literature Investigation and Research Analysis",
-   "version": "1.0.0",
-   "description": "Literature investigation and research analysis",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/lira/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "geo": {
-   "id": "geo",
-   "registry_id": "016",
-   "acronym": "GEO",
-   "name": "Geospatial Engineering and Operations",
-   "version": "1.0.0",
-   "description": "Geospatial engineering and operations",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/geo/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "stat": {
-   "id": "stat",
-   "registry_id": "017",
-   "acronym": "STAT",
-   "name": "Statistical Testing, Analysis and Techniques",
-   "version": "1.0.0",
-   "description": "Statistical testing, analysis and techniques",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/stat/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "mars": {
-   "id": "mars",
-   "registry_id": "018",
-   "acronym": "MARS",
-   "name": "Modeling, Analytics, Research and Simulation",
-   "version": "1.0.0",
-   "description": "Modeling, analytics, research and simulation",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/mars/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "env": {
-   "id": "env",
-   "registry_id": "019",
-   "acronym": "ENV",
-   "name": "Environmental Science, Evaluation and Natural Systems Verification",
-   "version": "1.0.0",
-   "description": "Environmental science, evaluation and natural systems verification",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/env/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
-  },
-  "evid": {
-   "id": "evid",
-   "registry_id": "020",
-   "acronym": "EVID",
-   "name": "Evidence Verification, Integrity and Documentation",
-   "version": "1.0.0",
-   "description": "Evidence verification, integrity and documentation",
-   "status": "REGISTERED",
-   "agent_type": "specialist",
-   "phase": 3,
-   "capabilities": [],
-   "supported_tasks": [],
-   "required_tools": [],
-   "allowed_tools": [],
-   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/evid/",
-   "model_policy": "strict_free_tier via omniroute",
-   "resource_limits": {
-    "max_concurrent_workers": 3,
-    "max_delegation_depth": 2,
-    "max_automatic_retries": 2,
-    "default_reasoning": "min"
-   },
-   "permission_level": "specialist",
-   "dependencies": [],
-   "input_schema": {
-    "type": "object"
-   },
-   "output_schema": {
-    "type": "object"
-   },
-   "acceptance_criteria": [],
-   "last_validation_date": null
+  "schema_version": "1.0.0",
+  "agents": {
+    "orca": {
+      "id": "orca",
+      "registry_id": "001",
+      "name": "Orchestration, Resource Coordination and Administration",
+      "version": "1.0.0",
+      "description": "Master orchestration agent for Hermes multi-agent ecosystem.",
+      "status": "ACTIVE",
+      "agent_type": "orchestrator",
+      "capabilities": [
+        "task_decomposition",
+        "workflow_orchestration",
+        "agent_registration",
+        "resource_allocation",
+        "omnroute_routing",
+        "persistent_task_state",
+        "structured_output_validation",
+        "quality_assurance",
+        "failure_recovery",
+        "project_isolation",
+        "cross_agent_artifact_exchange",
+        "token_efficient_context_management"
+      ],
+      "supported_tasks": [
+        "complex_objective_decomposition",
+        "workflow_orchestration",
+        "task_routing_and_policy",
+        "artifact_management",
+        "task_persistence_and_recovery",
+        "dependency_management"
+      ],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": "orca_skill",
+      "model_policy": "strict_free_tier: enabled; paid_fallback disabled",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "orchestrator",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "objective": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          }
+        }
+      },
+      "acceptance_criteria": [
+        "task decomposed",
+        "outputs validated"
+      ],
+      "last_validation_date": "2026-12-25",
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "FORGE": {
+      "id": "FORGE",
+      "registry_id": "002",
+      "name": "FORGE",
+      "version": "0.1.0",
+      "description": "Build and maintain agent scaffolding, templates, and tooling",
+      "status": "PLANNED",
+      "agent_type": "infrastructure",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "ROUTE": {
+      "id": "ROUTE",
+      "registry_id": "003",
+      "name": "ROUTE",
+      "version": "0.1.0",
+      "description": "Model selection and routing policy management",
+      "status": "PLANNED",
+      "agent_type": "core_infrastructure",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "GATE": {
+      "id": "GATE",
+      "registry_id": "004",
+      "name": "GATE",
+      "version": "0.1.0",
+      "description": "Quality gate enforcement",
+      "status": "PLANNED",
+      "agent_type": "core_infrastructure",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "KITE": {
+      "id": "KITE",
+      "registry_id": "005",
+      "name": "KITE",
+      "version": "0.1.0",
+      "description": "Parallel work distribution",
+      "status": "PLANNED",
+      "agent_type": "core_infrastructure",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "VAULT": {
+      "id": "VAULT",
+      "registry_id": "006",
+      "name": "VAULT",
+      "version": "0.1.0",
+      "description": "Credential and secret management",
+      "status": "PLANNED",
+      "agent_type": "core_infrastructure",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "SAGE": {
+      "id": "SAGE",
+      "registry_id": "007",
+      "name": "SAGE",
+      "version": "0.1.0",
+      "description": "System administration",
+      "status": "PLANNED",
+      "agent_type": "core_infrastructure",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "LIRA": {
+      "id": "LIRA",
+      "registry_id": "008",
+      "name": "LIRA",
+      "version": "0.1.0",
+      "description": "Research and literature retrieval",
+      "status": "PLANNED",
+      "agent_type": "research",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "THESIS": {
+      "id": "THESIS",
+      "registry_id": "009",
+      "name": "THESIS",
+      "version": "0.1.0",
+      "description": "Academic synthesis",
+      "status": "PLANNED",
+      "agent_type": "research",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "STAT": {
+      "id": "STAT",
+      "registry_id": "010",
+      "name": "STAT",
+      "version": "0.1.0",
+      "description": "Statistical analysis",
+      "status": "PLANNED",
+      "agent_type": "research",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "MARS": {
+      "id": "MARS",
+      "registry_id": "011",
+      "name": "MARS",
+      "version": "0.1.0",
+      "description": "Scientific modeling",
+      "status": "PLANNED",
+      "agent_type": "research",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "GEO": {
+      "id": "GEO",
+      "registry_id": "012",
+      "name": "GEO",
+      "version": "0.1.0",
+      "description": "GIS and geospatial analysis",
+      "status": "PLANNED",
+      "agent_type": "research",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "ENV": {
+      "id": "ENV",
+      "registry_id": "013",
+      "name": "ENV",
+      "version": "0.1.0",
+      "description": "Environmental compliance",
+      "status": "PLANNED",
+      "agent_type": "research",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "EVID": {
+      "id": "EVID",
+      "registry_id": "014",
+      "name": "EVID",
+      "version": "0.1.0",
+      "description": "Evidence gathering",
+      "status": "PLANNED",
+      "agent_type": "research",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "QMS": {
+      "id": "QMS",
+      "registry_id": "015",
+      "name": "QMS",
+      "version": "0.1.0",
+      "description": "Quality management system",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "EMS": {
+      "id": "EMS",
+      "registry_id": "016",
+      "name": "EMS",
+      "version": "0.1.0",
+      "description": "Enterprise management",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "SAFE": {
+      "id": "SAFE",
+      "registry_id": "017",
+      "name": "SAFE",
+      "version": "0.1.0",
+      "description": "Safety controls",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "IMS": {
+      "id": "IMS",
+      "registry_id": "018",
+      "name": "IMS",
+      "version": "0.1.0",
+      "description": "Incident management",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "AUDIT": {
+      "id": "AUDIT",
+      "registry_id": "019",
+      "name": "AUDIT",
+      "version": "0.1.0",
+      "description": "Audit tooling",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "CAR": {
+      "id": "CAR",
+      "registry_id": "020",
+      "name": "CAR",
+      "version": "0.1.0",
+      "description": "Capacity analysis",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "RISK": {
+      "id": "RISK",
+      "registry_id": "021",
+      "name": "RISK",
+      "version": "0.1.0",
+      "description": "Risk assessment",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "GOV": {
+      "id": "GOV",
+      "registry_id": "022",
+      "name": "GOV",
+      "version": "0.1.0",
+      "description": "Governance",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "DOC": {
+      "id": "DOC",
+      "registry_id": "023",
+      "name": "DOC",
+      "version": "0.1.0",
+      "description": "Documentation generation",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "OPT": {
+      "id": "OPT",
+      "registry_id": "024",
+      "name": "OPT",
+      "version": "0.1.0",
+      "description": "Optimization",
+      "status": "PLANNED",
+      "agent_type": "management",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "DEV": {
+      "id": "DEV",
+      "registry_id": "025",
+      "name": "DEV",
+      "version": "0.1.0",
+      "description": "Software development",
+      "status": "PLANNED",
+      "agent_type": "technology",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "DATA": {
+      "id": "DATA",
+      "registry_id": "026",
+      "name": "DATA",
+      "version": "0.1.0",
+      "description": "Data engineering",
+      "status": "PLANNED",
+      "agent_type": "technology",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "AUTO": {
+      "id": "AUTO",
+      "registry_id": "027",
+      "name": "AUTO",
+      "version": "0.1.0",
+      "description": "Automation",
+      "status": "PLANNED",
+      "agent_type": "technology",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "TEST": {
+      "id": "TEST",
+      "registry_id": "028",
+      "name": "TEST",
+      "version": "0.1.0",
+      "description": "Testing frameworks",
+      "status": "PLANNED",
+      "agent_type": "technology",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "OPS": {
+      "id": "OPS",
+      "registry_id": "029",
+      "name": "OPS",
+      "version": "0.1.0",
+      "description": "Operations",
+      "status": "PLANNED",
+      "agent_type": "technology",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "WEB": {
+      "id": "WEB",
+      "registry_id": "030",
+      "name": "WEB",
+      "version": "0.1.0",
+      "description": "Web development",
+      "status": "PLANNED",
+      "agent_type": "technology",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "SEC": {
+      "id": "SEC",
+      "registry_id": "031",
+      "name": "SEC",
+      "version": "0.1.0",
+      "description": "Security",
+      "status": "PLANNED",
+      "agent_type": "technology",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "ADMIN": {
+      "id": "ADMIN",
+      "registry_id": "032",
+      "name": "ADMIN",
+      "version": "0.1.0",
+      "description": "Administration",
+      "status": "PLANNED",
+      "agent_type": "administration",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "PLAN": {
+      "id": "PLAN",
+      "registry_id": "033",
+      "name": "PLAN",
+      "version": "0.1.0",
+      "description": "Planning",
+      "status": "PLANNED",
+      "agent_type": "administration",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "FIN": {
+      "id": "FIN",
+      "registry_id": "034",
+      "name": "FIN",
+      "version": "0.1.0",
+      "description": "Finance",
+      "status": "PLANNED",
+      "agent_type": "administration",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "PROC": {
+      "id": "PROC",
+      "registry_id": "035",
+      "name": "PROC",
+      "version": "0.1.0",
+      "description": "Procurement",
+      "status": "PLANNED",
+      "agent_type": "administration",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "PERF": {
+      "id": "PERF",
+      "registry_id": "036",
+      "name": "PERF",
+      "version": "0.1.0",
+      "description": "Performance",
+      "status": "PLANNED",
+      "agent_type": "administration",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "HR": {
+      "id": "HR",
+      "registry_id": "037",
+      "name": "HR",
+      "version": "0.1.0",
+      "description": "Human resources",
+      "status": "PLANNED",
+      "agent_type": "administration",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "LEX": {
+      "id": "LEX",
+      "registry_id": "038",
+      "name": "LEX",
+      "version": "0.1.0",
+      "description": "Lexicography",
+      "status": "PLANNED",
+      "agent_type": "administration",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "COMMS": {
+      "id": "COMMS",
+      "registry_id": "039",
+      "name": "COMMS",
+      "version": "0.1.0",
+      "description": "Communication",
+      "status": "PLANNED",
+      "agent_type": "production",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "SCRIBE": {
+      "id": "SCRIBE",
+      "registry_id": "040",
+      "name": "SCRIBE",
+      "version": "0.1.0",
+      "description": "Documentation",
+      "status": "PLANNED",
+      "agent_type": "production",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "DESIGN": {
+      "id": "DESIGN",
+      "registry_id": "041",
+      "name": "DESIGN",
+      "version": "0.1.0",
+      "description": "Design",
+      "status": "PLANNED",
+      "agent_type": "production",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "MEDIA": {
+      "id": "MEDIA",
+      "registry_id": "042",
+      "name": "MEDIA",
+      "version": "0.1.0",
+      "description": "Media",
+      "status": "PLANNED",
+      "agent_type": "production",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "DECK": {
+      "id": "DECK",
+      "registry_id": "043",
+      "name": "DECK",
+      "version": "0.1.0",
+      "description": "Deck generation",
+      "status": "PLANNED",
+      "agent_type": "production",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    },
+    "VIZ": {
+      "id": "VIZ",
+      "registry_id": "044",
+      "name": "VIZ",
+      "version": "0.1.0",
+      "description": "Visualization",
+      "status": "PLANNED",
+      "agent_type": "production",
+      "capabilities": [],
+      "supported_tasks": [],
+      "required_tools": [],
+      "allowed_tools": [],
+      "native_profile_or_skill": null,
+      "model_policy": "pending installation",
+      "resource_limits": {
+        "max_concurrent_workers": 3,
+        "max_delegation_depth": 2,
+        "max_automatic_retries": 2,
+        "default_reasoning": "min"
+      },
+      "permission_level": "specialist",
+      "dependencies": [],
+      "input_schema": {
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "acceptance_criteria": [],
+      "last_validation_date": null,
+      "registry_lifecycle_states": {
+        "PLANNED": "x",
+        "REGISTERED": "x",
+        "TESTING": "x",
+        "ACTIVE": "x",
+        "DEGRADED": "x",
+        "DISABLED": "x",
+        "RETIRED": "x"
+      }
+    }
   }
- }
 }

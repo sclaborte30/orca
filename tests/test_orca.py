@@ -107,9 +107,10 @@ check('T19 read only', classify_action('cat config.yaml') == 'READ_ONLY')
 active = [a for a in reg['agents'].values() if a['status']=='ACTIVE']
 registered = [a for a in reg['agents'].values() if a['status']=='REGISTERED']
 planned = [a for a in reg['agents'].values() if a['status']=='PLANNED']
-check('T22 orca active', len(active) >= 1)
-check(f'T22 {len(registered)} registered specialists', len(registered) == 19)
-check('T22 zero planned agents', len(planned) == 0)
+check('T22 orca active', len(active) == 1)
+# Directive §7: future agents are PLANNED, never invoked as installed specialists
+check(f'T22 {len(registered)} registered specialists (installed)', len(registered) == 0)
+check('T22 future agents planned (not active)', len(planned) >= 43)
 
 print()
 print(f'=== TEST RESULTS: {passed} passed, {failed} failed ===')

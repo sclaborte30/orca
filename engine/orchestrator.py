@@ -37,7 +37,7 @@ from scheduler import Scheduler, make_demo_executor
 from router import fetch_catalog, build_free_policy, select_model, check_live_inference
 from state import store, PersistentTaskStore
 
-HERE = Path(__file__).resolve().parent.parent.parent  # ~/.hermes
+HERE = Path(__file__).resolve().parent.parent  # ~/.hermes/orca (ORCA-scoped workspace)
 
 
 def now_iso() -> str:
@@ -196,6 +196,11 @@ def cmd_bench(args):
 
 
 def main():
+    import shlex
+    # Support --<command> and positional subcommands per the @ORCA protocol
+    # Strip any leading -- from argv[1] and move it as positional
+    if len(sys.argv) > 1 and sys.argv[1].startswith("--"):
+        sys.argv[1] = sys.argv[1][2:]
     parser = argparse.ArgumentParser(prog="ORCA Orchestrator")
     sub = parser.add_subparsers(dest="command")
 

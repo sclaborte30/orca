@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ORCA Agent Registry Record Schema",
+  "type": "object",
+  "required": [
+    "id", "registry_id", "name", "description", "status", "agent_type",
+    "capabilities", "model_policy", "resource_limits", "permission_level",
+    "native_profile_or_skill", "supported_tasks", "acceptance_criteria"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Agent identifier, e.g. 'orca', 'forge', 'env'."
+    },
+    "registry_id": {
+      "type": "string",
+      "description": "Sequential registry number, e.g. '001'."
+    },
+    "name": {
+      "type": "string",
+      "description": "Full agent name."
+    },
+    "acronym": {
+      "type": "string",
+      "description": "Short acronym, e.g. 'ORCA'."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of agent capabilities."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PLANNED", "REGISTERED", "TESTING", "ACTIVE", "DEGRADED", "DISABLED", "RETIRED"
+      ],
+      "description": "Current lifecycle state."
+    },
+    "agent_type": {
+      "type": "string",
+      "enum": [
+        "orchestrator", "specialist", "research", "management", "technology", "administration", "production"
+      ],
+      "description": "Classification of agent role."
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version string."
+    },
+    "phase": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Development/rollout phase."
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of capability tags."
+    },
+    "supported_tasks": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Task categories this agent supports."
+    },
+    "required_tools": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Required tools/skills for this agent."
+    },
+    "allowed_tools": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Tools explicitly allowed for use."
+    },
+    "native_profile_or_skill": {
+      "type": "string",
+      "format": "uri",
+      "description": "Path to native profile or Hermes skill directory."
+    },
+    "model_policy": {
+      "type": "string",
+      "enum": ["strict_free_tier", "free_tier_with_fallback", "paid_allowed"],
+      "description": "Model routing policy."
+    },
+    "resource_limits": {
+      "type": "object",
+      "properties": {
+        "max_concurrent_workers": {"type": "integer", "minimum": 1},
+        "max_delegation_depth": {"type": "integer", "minimum": 1},
+        "max_automatic_retries": {"type": "integer", "minimum": 0},
+        "default_reasoning": {"type": "string", "enum": ["min", "max", "balanced"]}
+      },
+      "required": ["max_concurrent_workers", "max_delegation_depth", "max_automatic_retries", "default_reasoning"]
+    },
+    "permission_level": {
+      "type": "string",
+      "enum": ["orchestrator", "specialist", "read_only", "project"],
+      "description": "Permission classification."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Registry IDs of dependent agents."
+    },
+    "input_schema": {
+      "type": "object",
+      "description": "Expected input contract for task execution."
+    },
+    "output_schema": {
+      "type": "object",
+      "description": "Expected output contract (structured contract)."
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Pass/fail criteria for task completion."
+    },
+    "last_validation_date": {
+      "type": "string",
+      "format": "date",
+      "description": "YYYY-MM-DD of last schema validation."
+    }
+  },
+  "additionalProperties": false
+}

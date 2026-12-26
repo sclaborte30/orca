@@ -20,7 +20,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-HERE = Path(__file__).resolve().parent.parent.parent  # ~/.hermes
+# ORCA-scoped home: state must live under ~/.hermes/orca/, never in the main
+# Hermes state DB (~/.hermes/state.db), which belongs to Hermes itself.
+HERE = Path(__file__).resolve().parent.parent  # ~/.hermes/orca
 
 
 # ---------------------------------------------------------------------------
@@ -135,10 +137,19 @@ class PersistentTaskStore:
 
     def update_task(self, task: Dict[str, Any]) -> None:
         cur = self._conn.cursor()
-        cur.execute(
-            "UPDATE tasks SET updated_at=? WHERE id=?",
-            (datetime.now(timezone.utc).isoformat(), task["id"]),
-        )
+        fields = ["updated_at=?"]
+        values: List[Any] = [datetime.now(timezone.utc).isoformat()]
+        if "status" in task:
+            fields.append("status=?")
+            values.append(task["status"])
+        if "last_result" in task:
+            fields.append("last_result=?")
+            values.append(task.get("last_result", ""))
+        if "error_text" in task:
+            fields.append("error_text=?")
+            values.append(task.get("error_text", ""))
+        values.append(task["id"])
+        cur.execute(f"UPDATE tasks SET {', '.join(fields)} WHERE id=?", tuple(values))
         self._conn.commit()
 
     def get_task(self, task_id: str) -> Optional[Dict]:
