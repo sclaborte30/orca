@@ -1,0 +1,676 @@
+{
+ "schema_version": "2.0.0",
+ "agents": {
+  "orca": {
+   "id": "orca",
+   "registry_id": "001",
+   "acronym": "ORCA",
+   "name": "Orchestration, Resource Coordination and Administration",
+   "version": "1.0.0",
+   "description": "Master orchestrator of the Hermes multi-agent ecosystem",
+   "status": "ACTIVE",
+   "agent_type": "orchestrator",
+   "phase": 1,
+   "capabilities": [
+    "task_decomposition",
+    "workflow_orchestration",
+    "agent_registration",
+    "resource_allocation",
+    "free_tier_routing",
+    "persistent_task_state",
+    "structured_output_validation",
+    "quality_assurance",
+    "failure_recovery",
+    "project_isolation"
+   ],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/orca/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "orchestrator",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": "2026-12-26"
+  },
+  "forge": {
+   "id": "forge",
+   "registry_id": "002",
+   "acronym": "FORGE",
+   "name": "Framework for Orchestrated Resource Generation and Engineering",
+   "version": "1.0.0",
+   "description": "Agent scaffolding, templates, and tooling",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 1,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/forge/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "route": {
+   "id": "route",
+   "registry_id": "003",
+   "acronym": "ROUTE",
+   "name": "Resource Optimization, Usage Tracking and Execution",
+   "version": "1.0.0",
+   "description": "Resource optimization and execution tracking",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 1,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/route/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "gate": {
+   "id": "gate",
+   "registry_id": "004",
+   "acronym": "GATE",
+   "name": "Governance, Assurance, Testing and Evaluation",
+   "version": "1.0.0",
+   "description": "Governance, assurance, and testing",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 1,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/gate/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "kite": {
+   "id": "kite",
+   "registry_id": "005",
+   "acronym": "KITE",
+   "name": "Knowledge Integration, Tracking and Extraction",
+   "version": "1.0.0",
+   "description": "Knowledge integration and extraction",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 1,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/kite/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "vault": {
+   "id": "vault",
+   "registry_id": "006",
+   "acronym": "VAULT",
+   "name": "Verification, Access, User Logs and Trust",
+   "version": "1.0.0",
+   "description": "Verification, access, user logs and trust",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 1,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/vault/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "sage": {
+   "id": "sage",
+   "registry_id": "007",
+   "acronym": "SAGE",
+   "name": "Strategic Analysis and Governance Engine",
+   "version": "1.0.0",
+   "description": "Strategic analysis and governance",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 1,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/sage//",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "ops": {
+   "id": "ops",
+   "registry_id": "008",
+   "acronym": "OPS",
+   "name": "Operations and Platform Specialist",
+   "version": "1.0.0",
+   "description": "Operations and platform specialist",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/ops/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "dev": {
+   "id": "dev",
+   "registry_id": "009",
+   "acronym": "DEV",
+   "name": "Development and Engineering Virtuoso",
+   "version": "1.0.0",
+   "description": "Development and engineering",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/dev/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "data": {
+   "id": "data",
+   "registry_id": "010",
+   "acronym": "DATA",
+   "name": "Data Architecture, Transformation and Analytics",
+   "version": "1.0.0",
+   "description": "Data architecture and analytics",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/data/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "auto": {
+   "id": "auto",
+   "registry_id": "011",
+   "acronym": "AUTO",
+   "name": "Automation and Unified Task Orchestration",
+   "version": "1.0.0",
+   "description": "Automation and unified task orchestration",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/auto/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "test": {
+   "id": "test",
+   "registry_id": "012",
+   "acronym": "TEST",
+   "name": "Technical Evaluation and Software Testing",
+   "version": "1.0.0",
+   "description": "Technical evaluation and software testing",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/test1/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "sec": {
+   "id": "sec",
+   "registry_id": "013",
+   "acronym": "SEC",
+   "name": "Security Engineering and Cyberdefense",
+   "version": "1.0.0",
+   "description": "Security engineering and cyberdefense",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/sec/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "thesis": {
+   "id": "thesis",
+   "registry_id": "014",
+   "acronym": "THESIS",
+   "name": "Thesis and Higher Education Scientific Investigation Specialist",
+   "version": "1.0.0",
+   "description": "Thesis and higher education scientific investigation",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/thesis/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "lira": {
+   "id": "lira",
+   "registry_id": "015",
+   "acronym": "LIRA",
+   "name": "Literature Investigation and Research Analysis",
+   "version": "1.0.0",
+   "description": "Literature investigation and research analysis",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/lira/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "geo": {
+   "id": "geo",
+   "registry_id": "016",
+   "acronym": "GEO",
+   "name": "Geospatial Engineering and Operations",
+   "version": "1.0.0",
+   "description": "Geospatial engineering and operations",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/geo/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "stat": {
+   "id": "stat",
+   "registry_id": "017",
+   "acronym": "STAT",
+   "name": "Statistical Testing, Analysis and Techniques",
+   "version": "1.0.0",
+   "description": "Statistical testing, analysis and techniques",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/stat/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "mars": {
+   "id": "mars",
+   "registry_id": "018",
+   "acronym": "MARS",
+   "name": "Modeling, Analytics, Research and Simulation",
+   "version": "1.0.0",
+   "description": "Modeling, analytics, research and simulation",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/mars/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "env": {
+   "id": "env",
+   "registry_id": "019",
+   "acronym": "ENV",
+   "name": "Environmental Science, Evaluation and Natural Systems Verification",
+   "version": "1.0.0",
+   "description": "Environmental science, evaluation and natural systems verification",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/env/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  },
+  "evid": {
+   "id": "evid",
+   "registry_id": "020",
+   "acronym": "EVID",
+   "name": "Evidence Verification, Integrity and Documentation",
+   "version": "1.0.0",
+   "description": "Evidence verification, integrity and documentation",
+   "status": "REGISTERED",
+   "agent_type": "specialist",
+   "phase": 3,
+   "capabilities": [],
+   "supported_tasks": [],
+   "required_tools": [],
+   "allowed_tools": [],
+   "native_profile_or_skill": "/Users/engrsyd/.hermes/profiles/evid/",
+   "model_policy": "strict_free_tier via omniroute",
+   "resource_limits": {
+    "max_concurrent_workers": 3,
+    "max_delegation_depth": 2,
+    "max_automatic_retries": 2,
+    "default_reasoning": "min"
+   },
+   "permission_level": "specialist",
+   "dependencies": [],
+   "input_schema": {
+    "type": "object"
+   },
+   "output_schema": {
+    "type": "object"
+   },
+   "acceptance_criteria": [],
+   "last_validation_date": null
+  }
+ }
+}

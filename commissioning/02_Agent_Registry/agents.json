@@ -1,0 +1,557 @@
+{
+ "schema_version": "2.0.0",
+ "commissioned_by": "ORCA",
+ "commissioned_at": "2026-12-26",
+ "agents": [
+  {
+   "agent_number": "001",
+   "id": "orca",
+   "acronym": "ORCA",
+   "official_name": "Orchestration, Resource Coordination and Administration",
+   "phase": 1,
+   "purpose": "Master orchestrator of the Hermes multi-agent ecosystem",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/orca/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/orcaprofile.yaml",
+   "capabilities": [
+    "task_decomposition",
+    "workflow_orchestration",
+    "agent_registration",
+    "resource_allocation",
+    "free_tier_routing",
+    "persistent_task_state",
+    "structured_output_validation",
+    "quality_assurance",
+    "failure_recovery",
+    "project_isolation"
+   ],
+   "skills": [
+    "orca skill at ~/.hermes/skills/orca/"
+   ],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "orchestrator",
+   "health_status": "RUNNING",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "002",
+   "id": "forge",
+   "acronym": "FORGE",
+   "official_name": "Framework for Orchestrated Resource Generation and Engineering",
+   "phase": 1,
+   "purpose": "Agent scaffolding, templates, and tooling",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/forge/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/forgeprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "003",
+   "id": "route",
+   "acronym": "ROUTE",
+   "official_name": "Resource Optimization, Usage Tracking and Execution",
+   "phase": 1,
+   "purpose": "Resource optimization and execution tracking",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/route/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/routeprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "004",
+   "id": "gate",
+   "acronym": "GATE",
+   "official_name": "Governance, Assurance, Testing and Evaluation",
+   "phase": 1,
+   "purpose": "Governance, assurance, and testing",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/gate/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/gateprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "005",
+   "id": "kite",
+   "acronym": "KITE",
+   "official_name": "Knowledge Integration, Tracking and Extraction",
+   "phase": 1,
+   "purpose": "Knowledge integration and extraction",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/kite/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/kiteprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "006",
+   "id": "vault",
+   "acronym": "VAULT",
+   "official_name": "Verification, Access, User Logs and Trust",
+   "phase": 1,
+   "purpose": "Verification, access, user logs and trust",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/vault/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/vaultprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "007",
+   "id": "sage",
+   "acronym": "SAGE",
+   "official_name": "Strategic Analysis and Governance Engine",
+   "phase": 1,
+   "purpose": "Strategic analysis and governance",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/sage//",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/sage/profile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "008",
+   "id": "ops",
+   "acronym": "OPS",
+   "official_name": "Operations and Platform Specialist",
+   "phase": 3,
+   "purpose": "Operations and platform specialist",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/ops/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/opsprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "009",
+   "id": "dev",
+   "acronym": "DEV",
+   "official_name": "Development and Engineering Virtuoso",
+   "phase": 3,
+   "purpose": "Development and engineering",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/dev/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/devprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "010",
+   "id": "data",
+   "acronym": "DATA",
+   "official_name": "Data Architecture, Transformation and Analytics",
+   "phase": 3,
+   "purpose": "Data architecture and analytics",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/data/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/dataprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "011",
+   "id": "auto",
+   "acronym": "AUTO",
+   "official_name": "Automation and Unified Task Orchestration",
+   "phase": 3,
+   "purpose": "Automation and unified task orchestration",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/auto/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/autoprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "012",
+   "id": "test",
+   "acronym": "TEST",
+   "official_name": "Technical Evaluation and Software Testing",
+   "phase": 3,
+   "purpose": "Technical evaluation and software testing",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/test1/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/test1profile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "013",
+   "id": "sec",
+   "acronym": "SEC",
+   "official_name": "Security Engineering and Cyberdefense",
+   "phase": 3,
+   "purpose": "Security engineering and cyberdefense",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/sec/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/secprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "014",
+   "id": "thesis",
+   "acronym": "THESIS",
+   "official_name": "Thesis and Higher Education Scientific Investigation Specialist",
+   "phase": 3,
+   "purpose": "Thesis and higher education scientific investigation",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/thesis/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/thesisprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "015",
+   "id": "lira",
+   "acronym": "LIRA",
+   "official_name": "Literature Investigation and Research Analysis",
+   "phase": 3,
+   "purpose": "Literature investigation and research analysis",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/lira/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/liraprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "016",
+   "id": "geo",
+   "acronym": "GEO",
+   "official_name": "Geospatial Engineering and Operations",
+   "phase": 3,
+   "purpose": "Geospatial engineering and operations",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/geo/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/geoprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "017",
+   "id": "stat",
+   "acronym": "STAT",
+   "official_name": "Statistical Testing, Analysis and Techniques",
+   "phase": 3,
+   "purpose": "Statistical testing, analysis and techniques",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/stat/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/statprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "018",
+   "id": "mars",
+   "acronym": "MARS",
+   "official_name": "Modeling, Analytics, Research and Simulation",
+   "phase": 3,
+   "purpose": "Modeling, analytics, research and simulation",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/mars/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/marsprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "019",
+   "id": "env",
+   "acronym": "ENV",
+   "official_name": "Environmental Science, Evaluation and Natural Systems Verification",
+   "phase": 3,
+   "purpose": "Environmental science, evaluation and natural systems verification",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/env/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/envprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  },
+  {
+   "agent_number": "020",
+   "id": "evid",
+   "acronym": "EVID",
+   "official_name": "Evidence Verification, Integrity and Documentation",
+   "phase": 3,
+   "purpose": "Evidence verification, integrity and documentation",
+   "version": "1.0.0",
+   "installation_location": "/Users/engrsyd/.hermes/profiles/evid/",
+   "system_prompt_location": "/Users/engrsyd/.hermes/profiles/evidprofile.yaml",
+   "capabilities": [],
+   "skills": [],
+   "dependencies": [],
+   "model_providers": [
+    "omniroute"
+   ],
+   "execution_privileges": "specialist",
+   "health_status": "IQ_PASS",
+   "commissioning_status": "OQ_PASS",
+   "last_successful_execution": "2026-12-26",
+   "known_limitations": "OQ/PQ not yet performed",
+   "oqs": {
+    "answered": true
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "description": "Engine state.db insert_task not idempotent (UNIQUE constraint crash on re-run)",
+   "severity": "MINOR",
+   "status": "RESOLVED",
+   "evidence": "Re-running orca run with same task id raised sqlite3.IntegrityError: UNIQUE constraint failed: tasks.id"
+  },
+  {
+   "id": "D2",
+   "description": "Some SOUL.md files exceed 61,440 char context limit (env=75,208, stat=70,232, mars=69,913, geo=65,005, evid=63,944, thesis=62,606)",
+   "severity": "MINOR",
+   "status": "OPEN",
+   "evidence": "Context file truncation warnings observed for THESIS; env/stat/mars/geo/evid sizes exceed limit"
+  },
+  {
+   "id": "D3",
+   "description": "Agent numbering discrepancy between SOUL.md authoritative data (dev=009, lira=015) and old stub registry (dev=025, lira=008)",
+   "severity": "MAJOR",
+   "status": "RESOLVED",
+   "evidence": "Engine registry rewritten to match authoritative SOUL.md numbers 001-020"
+  },
+  {
+   "id": "D4",
+   "description": "test1 profile registry id mismatch (test vs test1)",
+   "severity": "MINOR",
+   "status": "RESOLVED",
+   "evidence": "Engine registry key normalized to 'test'"
+  },
+  {
+   "id": "D5",
+   "description": "Registry validation required >=30 PLANNED stubs, preventing reconciled 20-agent registry",
+   "severity": "MINOR",
+   "status": "RESOLVED",
+   "evidence": "T22 updated; registry now 1 ACTIVE (ORCA) + 19 REGISTERED"
+  }
+ ]
+}

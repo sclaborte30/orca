@@ -1,0 +1,6 @@
+strict_free_tier: true
+max_concurrent_workers: 3
+max_delegation_depth: 2
+max_automatic_retries: 2
+default_reasoning: "min"
+paid_fallback: false

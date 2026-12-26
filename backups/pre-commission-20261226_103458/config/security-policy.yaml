@@ -1,0 +1,26 @@
+# Action risk classification
+# read_only, reversible_write, high_risk.
+# high_risk actions require explicit user approval before execution.
+
+high_risk_actions:
+  - destructive filesystem operations
+  - credential modification
+  - external communication (network egress)
+  - production deployment
+  - sensitive-data transfer
+  - financial transactions
+
+read_only_prefixes:
+  - ["read", "inspect", "list", "status", "get", "show", "query"]
+
+reversible_write_prefixes:
+  - ["write", "create", "update", "edit", "move", "delete", "remove", "rename", "save"]
+
+high_risk_prefixes:
+  - ["deploy", "install", "uninstall", "delete", "remove", "destroy", "modify", "rename", "overwrite"]
+
+secret_redaction_patterns:
+  - ["sk-[A-Za-z0-9_-]{20,}", "xox[baprs]-[A-Za-z0-9-]{20,}"]
+
+# No arbitrary shell execution from untrusted agent output.
+allow_arbitrary_shell: false
