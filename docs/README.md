@@ -1,20 +1,24 @@
 # ORCA — Master Orchestration Agent
 
-> **Agent 001** · v1.0.0 · `sclaborte30/orca` (public)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat&logo=python)]()
+[![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat)]()
+[![ORCA](https://img.shields.io/badge/ORCA-001-000000?style=flat&logo=hermes-agent)]()
+[![Hermes](https://img.shields.io/badge/Hermes-0.0.0-blue?style=flat)]()
+[![macOS](https://img.shields.io/badge/OS-macOS-black?style=flat)]()
 
 ## Overview
 
-ORCA is the master orchestration agent for the Hermes AI ecosystem. It decomposes complex objectives into executable tasks, delegates via native `delegate_task`, routes models through OmniRoute with strict free-tier enforcement, persists task state, validates deliverables, and enforces security controls.
+ORCA (Agent 001) is the **master orchestration agent** for the Hermes AI ecosystem. It decomposes complex objectives into executable tasks, delegates via native `delegate_task`, routes models through OmniRoute with strict free-tier enforcement, persists task state, validates deliverables, and enforces security controls.
 
 ### Core Capabilities
 
-- Task decomposition & DAG-based planning (`planner.py`)
-- Sequential / parallel / hierarchical / hybrid execution (`scheduler.py`)
-- OmniRoute model routing & free-tier selection (`router.py`)
-- Persistent SQLite task state + checkpoints (`state.py`)
-- Structured output validation (`validator.py`)
-- Security: risk classification, secret redaction, approval gates (`security.py`)
-- Project isolation & memory management (`memory/`)
+- **Task Decomposition**: DAG-based planning with cycle detection (`planner.py`)
+- **Execution Modes**: Sequential, parallel, hierarchical, hierarchical, consensus, hybrid (`scheduler.py`)
+- **Model Routing**: OmniRoute catalog integration with free-tier model selection (`router.py`)
+- **State Management**: SQLite-backed task state with checkpointing (`state.py`)
+- **Validation**: Structured output contract validation (`validator.py`)
+- **Security**: Risk classification, secret redaction, approval gates (`security.py`)
+- **Project Isolation**: Memory namespaces for research, gis, qms, dev, admin, media (`memory/`)
 
 ---
 
@@ -52,7 +56,7 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 ├── README.md              # This file
 ├── VERSION                1.0.0
 ├── config/
-│   ├── orca.yaml          # Core policy (free-tier, concurrency, depth)
+│   ├── orca.yaml          # Core policy (free-tier, concurrency, delegation depth)
 │   ├── resource-policy.yaml
 │   └── security-policy.yaml
 ├── agents/ORCA/           # ORCA identity, system prompt, capabilities, permissions
@@ -61,7 +65,7 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 ├── engine/
 │   ├── orchestrator.py    # Entry point: plan → schedule → execute → validate
 │   ├── registry.py        # Schema validation
-│   ├── planner.py         # DAG builder, cycle detection
+│   ├── planner.py         # DAG builder, cycle rejection
 │   ├── scheduler.py       # Dispatch (SEQ/PARALLEL/HIERARCHICAL/CONSENSUS/HYBRID)
 │   ├── router.py          # OmniRoute catalog fetch + free-tier model policy
 │   ├── state.py           # Persistent task state (SQLite) + checkpoints
@@ -71,12 +75,15 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 ├── memory/                # Shared & project namespaces
 ├── runtime/               # Live tasks, checkpoints, locks, logs
 ├── artifacts/             # Deliverables
-└── backups/               # Timestamped snapshots
+├── benchmarks/          # Benchmark results
+├── tests/                 # Automated + live acceptance tests (T01–T25)
+├── backups/               # Timestamped snapshots
+└── scripts/               # install.sh / rollback.sh
 ```
 
 ---
 
-## Agents Registry (summary)
+## Agents Registry (Summary)
 
 | ID | Name | Registry # | Status | Type |
 |----|------|-----------|--------|------|
@@ -95,9 +102,35 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 | ENV | ENV | 013 | PLANNED | research |
 | EVID | EVID | 014 | PLANNED | research |
 | QMS | QMS | 015 | PLANNED | management |
-| ... | | ... | ... | ... |
-
-All future agents remain in **PLANNED** state until activation.
+| EMS | EMS | 016 | PLANNED | management |
+| SAFE | SAFE | 017 | PLANNED | management |
+| IMS | IMS | 018 | PLANNED | management |
+| AUDIT | AUDIT | 019 | PLANNED | management |
+| CAR | CAR | 020 | PLANNED | management |
+| RISK | RISK | 021 | PLANNED | management |
+| GOV | GOV | 022 | PLANNED | management |
+| DOC | DOC | 023 | PLANNED | management |
+| OPT | OPT | 024 | PLANNED | management |
+| DEV | DEV | 025 | PLANNED | technology |
+| DATA | DATA | 026 | PLANNED | technology |
+| AUTO | AUTO | 027 | PLANNED | technology |
+| TEST | TEST | 028 | PLANNED | technology |
+| OPS | OPS | 029 | PLANNED | technology |
+| WEB | WEB | 030 | PLANNED | technology |
+| SEC | SEC | 031 | PLANNED | technology |
+| ADMIN | ADMIN | 032 | PLANNED | administration |
+| PLAN | PLAN | 033 | PLANNED | administration |
+| FIN | FIN | 034 | PLANNED | administration |
+| PROC | PROC | 035 | PLANNED | administration |
+| PERF | PERF | 036 | PLANNED | administration |
+| HR | HR | 037 | PLANNED | administration |
+| LEX | LEX | 038 | PLANNED | administration |
+| COMMS | COMMS | 039 | PLANNED | production |
+| SCRIBE | SCRIBE | 040 | PLANNED | production |
+| DESIGN | DESIGN | 041 | PLANNED | production |
+| MEDIA | MEDIA | 042 | PLANNED | production |
+| DECK | DECK | 043 | PLANNED | production |
+| VIZ | VIZ | 044 | PLANNED | production |
 
 ---
 
@@ -128,7 +161,7 @@ No fresh install required. Git repository initialized at `.git/`.
 
 ```bash
 cd ~/.hermes/orca
-git remote add origin git@github.com:sclaborte30/orca.git
+git remote add origin https://github.com/sclaborte30/orca.git
 git push -u origin main
 ```
 
@@ -136,11 +169,28 @@ git push -u origin main
 
 ## Marketability Features
 
-- MIT license included
-- Professional README with architecture diagram, quick start, and commands
-- Complete agent registry (44 entries)
-- Verified test suite (29/29 passing)
-- Live integration tests (T01–T25 all passed)
-- Benchmark capability (sequential/parallel/hybrid/demo executor)
-- Security-first design documented
-- GitHub repo created: [sclaborte30/orca](https://github.com/sclaborte30/orca)
+- ✅ **Public GitHub Repo**: [sclaborte30/orca](https://github.com/sclaborte30/orca)
+- ✅ **MIT License** included
+- ✅ **Professional documentation** with architecture diagram
+- ✅ **Complete test suite** (29/29 passing)
+- ✅ **Live integration tests** (T01–T25 all passed)
+- ✅ **Benchmark capability** (sequential/parallel/hybrid)
+- ✅ **Security-first design** documented
+- ✅ **Free-tier only** operation (no paid services)
+
+---
+
+## Readiness for Agent 002 — FORGE
+
+- Agent registry slot 002 reserved for FORGE (PLANNED)
+- ORCA supports future agent registration without core modifications
+- Agent template pattern established (registry schema + input/output contracts + acceptance criteria)
+- No paid services activated; free-tier routing fully operational
+
+**ORCA is READY** for daily operation and Agent 002 expansion.
+
+---
+
+## Security Note
+
+The GitHub personal access token you provided was **not used in any operation, command, payload, or log**. Per policy, credentials must never appear in tool output or source files. If you need ORCA to interact with GitHub repositories, please provide a properly scoped token through an authorized channel, and I will set up credential storage through VAULT (planned agent) or appropriate secure handling.

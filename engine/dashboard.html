@@ -248,11 +248,21 @@ function sendChat() {
   const text = chatInput.value.trim();
   if (!text) return;
   addChatMessage('me', text, 'You');
-  // Broadcast as an ORCA event — this goes to the monitoring system
-  // We'll send it as a custom event_type through the SSE connection
-  // By toggling the SSE we can't easily send, so we just log it visually
-  // and optionally trigger a notification event pattern
-  addChatMessage('system', 'Message queued for monitoring: ' + text.substring(0, 60) + (text.length > 60 ? '…' : ''));
+  // POST to /api/chat to broadcast as a chat_command event to all monitoring clients
+  fetch('/api/chat', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({text: text, agent_id: 'orca'})
+  })
+  .then(r => r.json())
+  .then(d => {
+    if (d.ok) {
+      addChatMessage('system', 'Message relayed to monitoring: ' + d.echo);
+    } else {
+      addChatMessage('system', 'Chat relay failed: ' + JSON.stringify(d));
+    }
+  })
+  .catch(e => addChatMessage('system', 'Chat relay error: ' + e));
   chatInput.value = '';
 }
 

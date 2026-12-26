@@ -18,6 +18,7 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from uuid import uuid4
 
 # Add ORCA engine to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
@@ -34,6 +35,7 @@ logger = logging.getLogger("orca_nexus")
 # State
 # ---------------------------------------------------------------------------
 EVENT_BUFFER: list = []
+CHAT_HISTORY: list = []      # dedicated chat transcript (not trimmed by telemetry volume)
 CLIENT_QUEUES: set = set()   # asyncio.Queue per SSE client
 ORCA_STATE_DB = Path(HERMES_HOME) / "orca" / "state.db"
 REGISTRY_PATH = Path(HERMES_HOME) / "orca" / "registry" / "agents.json"
@@ -115,6 +117,9 @@ async def handle_client(reader: asyncio.StreamReader, writer: asyncio.StreamWrit
 
         if path.startswith("/events"):
             await sse_stream(writer)
+        elif method == "POST" and path.startswith("/api/chat"):
+            body = await reader.read(65536)
+            await handle_chat(writer, body)
         elif path.startswith("/api/state"):
             body = json.dumps(snapshot()).encode()
             await send(writer, 200, "application/json", body)
@@ -141,6 +146,65 @@ async def handle_client(reader: asyncio.StreamReader, writer: asyncio.StreamWrit
             writer.close()
         except Exception:
             pass
+
+
+async def handle_chat(writer, body: bytes) -> None:
+    """POST /api/chat — receive a chat command from the dashboard, echo it
+    back to the sender and broadcast it as a chat_command event to all
+    connected monitoring clients (SSE). Read-only w.r.t. Hermes core: chat
+    commands are recorded as ORCA Nexus events in the event buffer only."""
+    try:
+        data = json.loads(body.decode("utf-8") or "{}")
+    except json.JSONDecodeError:
+        await send(writer, 400, "application/json", b'{"error":"invalid_json"}')
+        return
+    text = str(data.get("text", "")).strip()
+    agent_id = str(data.get("agent_id") or "orca").strip()
+    if not text:
+        await send(writer, 400, "application/json", b'{"error":"empty_message"}')
+        return
+    if len(text) > 4000:
+        text = text[:4000]
+
+    import re
+    from urllib.parse import quote
+    # secret redaction: never accept anything that looks like a key
+    REDACT_RE = re.compile(r"(sk-[A-Za-z0-9_-]{8,}|api[_-]?key\s*[:=]\s*\S+|Bearer\s+\S+)", re.I)
+    redacted = REDACT_RE.sub("[REDACTED]", text)
+
+    ev = {
+        "event_id": f"chat-{uuid4().hex}",
+        "schema_version": "1.0.0",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "event_type": "chat_command",
+        "agent_id": agent_id,
+        "agent_instance_id": None,
+        "session_id": "orca-nexus-dashboard",
+        "task_id": None,
+        "tool_name": None,
+        "model": None,
+        "provider": None,
+        "input_tokens": None,
+        "output_tokens": None,
+        "latency_ms": None,
+        "error_code": None,
+        "artifact_reference": None,
+        "sanitized_message": redacted,
+        "telemetry_source": "orca_nexus_chat",
+    }
+    EVENT_BUFFER.append(ev)
+    if len(EVENT_BUFFER) > EVENT_RETENTION_MAX:
+        del EVENT_BUFFER[: len(EVENT_BUFFER) - EVENT_RETENTION_MAX]
+    CHAT_HISTORY.append(ev)
+    for q in list(CLIENT_QUEUES):
+        try:
+            q.put_nowait(ev)
+        except asyncio.QueueFull:
+            pass
+    await send(writer, 200, "application/json", json.dumps({
+        "ok": True, "event_id": ev["event_id"], "agent_id": agent_id,
+        "echo": redacted,
+    }).encode())
 
 
 async def send(writer, status: int, ctype: str, body: bytes) -> None:
@@ -172,6 +236,10 @@ async def sse_stream(writer) -> None:
     try:
         # Replay recent events first
         for ev in EVENT_BUFFER[-100:]:
+            if ev.get("telemetry_source") == "orca_nexus_chat":
+                continue  # replayed from CHAT_HISTORY below
+            writer.write(f"data: {json.dumps(ev)}\n\n".encode())
+        for ev in CHAT_HISTORY[-100:]:
             writer.write(f"data: {json.dumps(ev)}\n\n".encode())
         await writer.drain()
         while True:
