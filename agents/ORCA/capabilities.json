@@ -1,0 +1,36 @@
+{
+  "agent_id": "orca",
+  "registry_id": "001",
+  "version": "1.0.0",
+  "capabilities": [
+    "agent_communication",
+    "context_retrieval",
+    "state_read",
+    "structured_output",
+    "task_execution"
+  ],
+  "supported_tasks": [
+    "execute_task",
+    "report_progress",
+    "validate_output"
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "native_profile_or_skill": "orca_skill",
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "objective"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "agent_id",
+      "status",
+      "summary"
+    ]
+  }
+}

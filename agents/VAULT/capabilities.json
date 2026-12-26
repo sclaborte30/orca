@@ -1,0 +1,48 @@
+{
+  "agent_id": "VAULT",
+  "registry_id": "006",
+  "version": "0.1.0",
+  "capabilities": [
+    "agent_communication",
+    "context_retrieval",
+    "credential_management",
+    "gateway_control",
+    "model_selection",
+    "routing_policy",
+    "state_read",
+    "structured_output",
+    "system_administration",
+    "task_execution",
+    "work_distribution"
+  ],
+  "supported_tasks": [
+    "execute_task",
+    "report_progress",
+    "validate_output",
+    "select_model",
+    "configure_routing",
+    "manage_gateway",
+    "distribute_work",
+    "manage_credentials",
+    "administer_system"
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "native_profile_or_skill": null,
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "objective"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "agent_id",
+      "status",
+      "summary"
+    ]
+  }
+}

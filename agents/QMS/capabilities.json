@@ -1,0 +1,56 @@
+{
+  "agent_id": "QMS",
+  "registry_id": "015",
+  "version": "0.1.0",
+  "capabilities": [
+    "agent_communication",
+    "audit",
+    "capacity_analysis",
+    "context_retrieval",
+    "documentation_generation",
+    "enterprise_management",
+    "governance",
+    "incident_management",
+    "optimization",
+    "quality_management",
+    "risk_assessment",
+    "safety_controls",
+    "state_read",
+    "structured_output",
+    "task_execution"
+  ],
+  "supported_tasks": [
+    "execute_task",
+    "report_progress",
+    "validate_output",
+    "run_qms",
+    "manage_ems",
+    "enforce_safety",
+    "manage_incident",
+    "audit_system",
+    "analyze_capacity",
+    "assess_risk",
+    "govern_policy",
+    "generate_docs",
+    "optimize_process"
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "native_profile_or_skill": null,
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "objective"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "agent_id",
+      "status",
+      "summary"
+    ]
+  }
+}

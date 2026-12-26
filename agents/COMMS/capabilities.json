@@ -1,0 +1,48 @@
+{
+  "agent_id": "COMMS",
+  "registry_id": "039",
+  "version": "0.1.0",
+  "capabilities": [
+    "agent_communication",
+    "communications",
+    "context_retrieval",
+    "deck_generation",
+    "design",
+    "documentation",
+    "media",
+    "state_read",
+    "structured_output",
+    "task_execution",
+    "visualization"
+  ],
+  "supported_tasks": [
+    "execute_task",
+    "report_progress",
+    "validate_output",
+    "send_comms",
+    "write_docs",
+    "create_design",
+    "produce_media",
+    "generate_deck",
+    "create_viz"
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "native_profile_or_skill": null,
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "objective"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "agent_id",
+      "status",
+      "summary"
+    ]
+  }
+}

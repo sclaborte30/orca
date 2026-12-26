@@ -1,0 +1,43 @@
+{
+  "agent_id": "FORGE",
+  "registry_id": "002",
+  "version": "0.1.0",
+  "capabilities": [
+    "agent_communication",
+    "agent_installation",
+    "context_retrieval",
+    "scaffolding",
+    "state_read",
+    "structured_output",
+    "task_execution",
+    "template_management",
+    "tooling"
+  ],
+  "supported_tasks": [
+    "execute_task",
+    "report_progress",
+    "validate_output",
+    "install_agent",
+    "build_template",
+    "maintain_tooling"
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "native_profile_or_skill": null,
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "objective"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "agent_id",
+      "status",
+      "summary"
+    ]
+  }
+}

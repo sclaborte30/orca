@@ -212,6 +212,9 @@ async def send(writer, status: int, ctype: str, body: bytes) -> None:
     head = (
         f"HTTP/1.1 {status} {status_text}\r\n"
         f"Content-Type: {ctype}\r\n"
+        "Access-Control-Allow-Origin: *\r\n"
+        "Access-Control-Allow-Methods: GET, POST, OPTIONS\r\n"
+        "Access-Control-Allow-Headers: Content-Type\r\n"
         f"Content-Length: {len(body)}\r\n"
         f"Cache-Control: no-store\r\n"
         f"Connection: close\r\n\r\n"

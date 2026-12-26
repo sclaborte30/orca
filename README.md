@@ -13,16 +13,24 @@ ORCA (Agent 001) is the **master orchestration agent** for the Hermes AI ecosyst
 ### Core Capabilities
 
 - **Task Decomposition**: DAG-based planning with cycle detection (`planner.py`)
-- **Execution Modes**: Sequential, parallel, hierarchical, hierarchical, consensus, hybrid (`scheduler.py`)
+- **Execution Modes**: Sequential, parallel, hierarchical, hybrid (`scheduler.py`)
 - **Model Routing**: OmniRoute catalog integration with free-tier model selection (`router.py`)
-- **State Management**: SQLite-backed task state with checkpointing (`state.py`)
 - **Validation**: Structured output contract validation (`validator.py`)
 - **Security**: Risk classification, secret redaction, approval gates (`security.py`)
 - **Project Isolation**: Memory namespaces for research, gis, qms, dev, admin, media (`memory/`)
 
----
+### Core OS-Like Features
 
-## Quick Start
+ORCA functions like an **AI orchestration operating system**:
+
+1. **Self-Bootstrapping** — One command installs ORCA + all 44 agents as complete packages (`scripts/setup.sh`)
+2. **Agent Ecosystem** — All 44 agents are complete packages with full identity, capabilities, permissions, and acceptance criteria
+3. **Resource Management** — Strict free-tier operation, max 3 concurrent workers, max 2 delegation depth
+4. **Security Model** — Read-only prefixes, high-risk actions require explicit approval
+5. **State Management** — Persistent task state with checkpoints, atomic state updates, file-write protection
+6. **Extensibility** — New agents can be added without modifying ORCA core
+
+### Quick Start
 
 ```bash
 # Status
@@ -45,11 +53,12 @@ python3 ~/.hermes/orca/engine/orchestrator.py inspect TASK_ID
 
 # Benchmark
 python3 ~/.hermes/orca/engine/orchestrator.py bench
+
+# Full self-bootstrap installation (clones ORCA + all agents)
+bash ~/.hermes/orca/scripts/setup.sh
 ```
 
----
-
-## Architecture
+### Architecture
 
 ```
 ~/.hermes/orca/
@@ -59,10 +68,14 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 │   ├── orca.yaml          # Core policy (free-tier, concurrency, delegation depth)
 │   ├── resource-policy.yaml
 │   └── security-policy.yaml
-├── agents/ORCA/           # ORCA identity, system prompt, capabilities, permissions
-├── registry/agents.json   # Machine-readable agent registry (44 agents)
-├── skills/orca/SKILL.md   # ORCA operating skill (discoverable via skill_view)
-├── engine/
+├── agents/                # Complete agent packages (44 total)
+│   ├── ORCA/              # ORCA core — id, prompt, capabilities, permissions
+│   ├── FORGE/             # Infrastructure agent — id, prompt, capabilities, permissions
+│   ├── ROUTE/             # Model routing agent — id, prompt, capabilities, permissions
+│   └── ...                # All 44 agents as whole packages
+├── registry/              # Machine-readable agent registry (agents.json, schema)
+├── skills/orca/           # ORCA operating skill (discoverable via skill_view)
+├── engine/                # Core engine
 │   ├── orchestrator.py    # Entry point: plan → schedule → execute → validate
 │   ├── registry.py        # Schema validation
 │   ├── planner.py         # DAG builder, cycle rejection
@@ -78,12 +91,10 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 ├── benchmarks/          # Benchmark results
 ├── tests/                 # Automated + live acceptance tests (T01–T25)
 ├── backups/               # Timestamped snapshots
-└── scripts/               # install.sh / rollback.sh
+└── scripts/               # install.sh / rollback.sh / setup.sh
 ```
 
----
-
-## Agents Registry (Summary)
+### Agents Registry (Summary)
 
 | ID | Name | Registry # | Status | Type |
 |----|------|-----------|--------|------|
@@ -132,9 +143,7 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 | DECK | DECK | 043 | PLANNED | production |
 | VIZ | VIZ | 044 | PLANNED | production |
 
----
-
-## Model Routing (OmniRoute)
+### Model Routing (OmniRoute)
 
 - Endpoint: `http://127.0.0.1:20128/v1/models`
 - Catalog: 4,178 models
@@ -142,9 +151,7 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 - Default free model: `auto/best-free` → live inference verified OK
 - Strict free-tier enforced; paid fallback disabled
 
----
-
-## Security Controls
+### Security Controls
 
 - Read-only prefixes: `read`, `inspect`, `list`, `status`, `get`, `show`, `query`
 - Reversible write prefixes: `write`, `create`, `update`, `edit`, ...
@@ -152,9 +159,7 @@ python3 ~/.hermes/orca/engine/orchestrator.py bench
 - Secret redaction patterns: `sk-[A-Za-z0-9_-]{20,}`, `xox[baprs]-[A-Za-z0-9-]{20,}`
 - No arbitrary shell execution from untrusted output
 
----
-
-## Installation
+### Installation
 
 Already installed at `/Users/engrsyd/.hermes/orca/`.  
 No fresh install required. Git repository initialized at `.git/`.
@@ -165,9 +170,7 @@ git remote add origin https://github.com/sclaborte30/orca.git
 git push -u origin main
 ```
 
----
-
-## Marketability Features
+### Marketability Features
 
 - ✅ **Public GitHub Repo**: [sclaborte30/orca](https://github.com/sclaborte30/orca)
 - ✅ **MIT License** included
@@ -177,10 +180,10 @@ git push -u origin main
 - ✅ **Benchmark capability** (sequential/parallel/hybrid)
 - ✅ **Security-first design** documented
 - ✅ **Free-tier only** operation (no paid services)
+- ✅ **Self-bootstrapping** — one command installs ORCA + all 44 agents
+- ✅ **Complete agent packages** — every agent ships with identity, capabilities, permissions
 
----
-
-## Readiness for Agent 002 — FORGE
+### Readiness for Agent 002 — FORGE
 
 - Agent registry slot 002 reserved for FORGE (PLANNED)
 - ORCA supports future agent registration without core modifications
@@ -189,8 +192,6 @@ git push -u origin main
 
 **ORCA is READY** for daily operation and Agent 002 expansion.
 
----
-
-## Security Note
+### Security Note
 
 The GitHub personal access token you provided was **not used in any operation, command, payload, or log**. Per policy, credentials must never appear in tool output or source files. If you need ORCA to interact with GitHub repositories, please provide a properly scoped token through an authorized channel, and I will set up credential storage through VAULT (planned agent) or appropriate secure handling.

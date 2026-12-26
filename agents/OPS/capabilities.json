@@ -1,0 +1,50 @@
+{
+  "agent_id": "OPS",
+  "registry_id": "029",
+  "version": "0.1.0",
+  "capabilities": [
+    "agent_communication",
+    "automation",
+    "context_retrieval",
+    "data_engineering",
+    "operations",
+    "security",
+    "software_development",
+    "state_read",
+    "structured_output",
+    "task_execution",
+    "testing",
+    "web_development"
+  ],
+  "supported_tasks": [
+    "execute_task",
+    "report_progress",
+    "validate_output",
+    "develop_software",
+    "engineer_data",
+    "build_automation",
+    "run_tests",
+    "run_operations",
+    "develop_web",
+    "apply_security"
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "native_profile_or_skill": null,
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "objective"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "agent_id",
+      "status",
+      "summary"
+    ]
+  }
+}

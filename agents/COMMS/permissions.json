@@ -1,0 +1,44 @@
+{
+  "agent_id": "COMMS",
+  "permission_level": "specialist",
+  "read_only_prefixes": [
+    "read",
+    "inspect",
+    "list",
+    "status",
+    "get",
+    "show",
+    "query"
+  ],
+  "reversible_write_prefixes": [
+    "write",
+    "create",
+    "update",
+    "edit"
+  ],
+  "high_risk_actions": [
+    "deploy",
+    "install",
+    "uninstall",
+    "delete",
+    "modify",
+    "overwrite",
+    "external_communication",
+    "production_deployment",
+    "credential_modification",
+    "financial_transaction"
+  ],
+  "requires_approval_for": [
+    "deploy",
+    "install",
+    "uninstall",
+    "delete",
+    "modify",
+    "overwrite",
+    "external_communication",
+    "production_deployment",
+    "credential_modification",
+    "financial_transaction"
+  ],
+  "allow_arbitrary_shell": false
+}

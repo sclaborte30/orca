@@ -1,0 +1,50 @@
+{
+  "agent_id": "PLAN",
+  "registry_id": "033",
+  "version": "0.1.0",
+  "capabilities": [
+    "administration",
+    "agent_communication",
+    "context_retrieval",
+    "finance",
+    "human_resources",
+    "lexicography",
+    "performance",
+    "planning",
+    "procurement",
+    "state_read",
+    "structured_output",
+    "task_execution"
+  ],
+  "supported_tasks": [
+    "execute_task",
+    "report_progress",
+    "validate_output",
+    "administer",
+    "plan_projects",
+    "manage_finance",
+    "procure_resources",
+    "track_performance",
+    "manage_hr",
+    "curate_lexicon"
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "native_profile_or_skill": null,
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "objective"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "agent_id",
+      "status",
+      "summary"
+    ]
+  }
+}

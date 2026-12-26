@@ -1,0 +1,50 @@
+{
+  "agent_id": "EVID",
+  "registry_id": "014",
+  "version": "0.1.0",
+  "capabilities": [
+    "agent_communication",
+    "compliance_tracking",
+    "context_retrieval",
+    "evidence_gathering",
+    "geospatial",
+    "research_retrieval",
+    "scientific_modeling",
+    "state_read",
+    "statistical_analysis",
+    "structured_output",
+    "synthesis",
+    "task_execution"
+  ],
+  "supported_tasks": [
+    "execute_task",
+    "report_progress",
+    "validate_output",
+    "retrieve_research",
+    "synthesize_papers",
+    "run_statistics",
+    "build_scientific_model",
+    "run_gis_analysis",
+    "track_compliance",
+    "gather_evidence"
+  ],
+  "required_tools": [],
+  "allowed_tools": [],
+  "native_profile_or_skill": null,
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "objective"
+    ]
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "agent_id",
+      "status",
+      "summary"
+    ]
+  }
+}
