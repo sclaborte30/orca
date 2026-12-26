@@ -170,18 +170,97 @@ git remote add origin https://github.com/sclaborte30/orca.git
 git push -u origin main
 ```
 
-### Marketability Features
+### Why ORCA?
 
-- ✅ **Public GitHub Repo**: [sclaborte30/orca](https://github.com/sclaborte30/orca)
-- ✅ **MIT License** included
-- ✅ **Professional documentation** with architecture diagram
-- ✅ **Complete test suite** (29/29 passing)
-- ✅ **Live integration tests** (T01–T25 all passed)
-- ✅ **Benchmark capability** (sequential/parallel/hybrid)
-- ✅ **Security-first design** documented
-- ✅ **Free-tier only** operation (no paid services)
-- ✅ **Self-bootstrapping** — one command installs ORCA + all 44 agents
-- ✅ **Complete agent packages** — every agent ships with identity, capabilities, permissions
+> **One install. Forty-four specialists. Zero paid API costs.**
+
+ORCA is your AI team in a box. Instead of managing dozens of separate AI tools, you install ORCA once and get an entire workforce of specialist agents — a researcher, a statistician, a GIS analyst, a quality manager, a developer, a designer, and more — all coordinated by a single master orchestrator.
+
+**What you get:**
+
+- 🧠 **A master orchestrator** that breaks your big goals into small, ordered tasks
+- 👥 **44 specialist agents** covering research, data, development, management, and production
+- 💸 **Free-tier only operation** — routes to free models by default, paid services disabled
+- 🔒 **Built-in security** — approval gates for dangerous actions, secret redaction, no unvetted shell execution
+- 💾 **Nothing gets lost** — every task is saved with checkpoints and can be resumed
+- 🧩 **Fully extensible** — add your own agents without touching the ORCA core
+
+---
+
+### Getting Started in 3 Steps
+
+**Step 1 — Clone and install:**
+
+```bash
+git clone https://github.com/sclaborte30/orca.git
+cd orca
+bash scripts/setup.sh
+```
+
+That's it. The setup script builds and verifies all 44 agent packages and runs the self-test suite.
+
+**Step 2 — Check it works:**
+
+```bash
+python3 engine/orchestrator.py --status
+python3 engine/orchestrator.py --agents
+```
+
+**Step 3 — Run your first task:**
+
+```bash
+python3 engine/orchestrator.py --plan "Summarize a research topic"
+python3 engine/orchestrator.py --run  "Summarize a research topic"
+```
+
+---
+
+### Which Agent Does What?
+
+Think of the agents as departments in an organization:
+
+| Department | Agents | What they do |
+|---|---|---|
+| **Infrastructure** | FORGE, ROUTE, GATE, KITE, VAULT, SAGE | Build agents, pick models, check quality, spread work, guard secrets, run the system |
+| **Research** | LIRA, THESIS, STAT, MARS, GEO, ENV, EVID | Find papers, synthesize, statistics, modeling, GIS, environment, evidence |
+| **Management** | QMS, EMS, SAFE, IMS, AUDIT, CAR, RISK, GOV, DOC, OPT | Quality, environment, safety, incidents, audits, corrective actions, risk, governance, docs, optimization |
+| **Technology** | DEV, DATA, AUTO, TEST, OPS, WEB, SEC | Write code, engineer data, automate, test, operate, build web, secure |
+| **Administration** | ADMIN, PLAN, FIN, PROC, PERF, HR, LEX | Run the office: planning, finance, procurement, performance, HR, legal |
+| **Production** | COMMS, SCRIBE, DESIGN, MEDIA, DECK, VIZ | Write, illustrate, produce video, build slide decks, create charts |
+
+**Turning agents on:** agents ship in `PLANNED` state (safely dormant). Activate one when you need it:
+
+```bash
+python3 scripts/lifecycle.py activate GEO     # turn on the GIS specialist
+python3 scripts/lifecycle.py status GEO       # check its state
+python3 scripts/lifecycle.py list              # see all agents
+```
+
+---
+
+### Everyday Commands
+
+| I want to… | Command |
+|---|---|
+| See system status | `python3 engine/orchestrator.py --status` |
+| List all agents | `python3 engine/orchestrator.py --agents` |
+| Plan a task without running it | `python3 engine/orchestrator.py --plan "your objective"` |
+| Run a task | `python3 engine/orchestrator.py --run "your objective"` |
+| Resume an interrupted task | `python3 engine/orchestrator.py --resume TASK_ID` |
+| Inspect a task's state | `python3 engine/orchestrator.py --inspect TASK_ID` |
+| Benchmark performance | `python3 engine/orchestrator.py --bench` |
+| Verify all agent packages | `python3 scripts/lifecycle.py verify-all` |
+
+*(Run these from the cloned `orca/` directory, or use full paths as shown in Quick Start.)*
+
+---
+
+### Good to Know
+
+- **Requirements:** macOS or Linux with Python 3. Full AI delegation requires the [Hermes Agent](https://hermes-agent.nousresearch.com/docs) ecosystem and a local [OmniRoute](https://github.com/) gateway running at `http://127.0.0.1:20128/v1`. Without them, ORCA still installs and its test suite runs, but live model calls are unavailable.
+- **Cost:** ORCA is configured for **free-tier models only** — paid fallback is disabled by default (edit `config/resource-policy.yaml` if you ever want to change that).
+- **License:** MIT — use it, fork it, build on it.
+- **Getting help:** read `docs/OPERATIONS.md` for the full user manual and `docs/INSTALL_REPORT.md` for the installation report.
 
 ### Readiness for Agent 002 — FORGE
 
