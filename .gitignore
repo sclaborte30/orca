@@ -1,0 +1,16 @@
+# ORCA runtime artifacts
+state.db
+engine/state.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+runtime/tasks/
+runtime/checkpoints/
+runtime/locks/
+runtime/logs/
+.env
+*.env
+workflows/plan-*.json
+backups/
+commissioning/
